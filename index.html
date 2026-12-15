@@ -342,6 +342,7 @@
   <div class="toolbar">
     <div class="toolbar-group">
       <button class="btn-sm active" id="sortBtn" onclick="toggleSort()">🕒 依時間排序</button>
+      <button class="btn-sm" id="lockBtn" onclick="handleLockBtnClick()" style="display: inline-block;">🔓 已解鎖（管理密碼）</button>
     </div>
     <div class="toolbar-group">
       <button class="btn-sm" onclick="openSaveModal()">💾 儲存</button>
@@ -2298,7 +2299,7 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
     </div>
 </div>
 
-<div class="toast" id="toast"></div>
+<div class="toast" id="toast">🔐 已設定編輯密碼！提醒：下載新的 index.html 上傳 GitHub 可同步套用密碼保護</div>
 
 <button class="fab" onclick="openModal()" style="display: flex;">+</button>
 
@@ -2544,7 +2545,7 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
     <h3 style="margin-top:0">📥 匯入與智慧辨識</h3>
     <div class="import-dropzone" onclick="document.getElementById('importFileInput').click()">
       <div style="font-weight:600; color:var(--primary);">📄 點擊選擇 PDF、圖片、文字檔或 JSON（可多選）</div>
-      <div style="font-size:0.78rem; color:var(--sub); margin-top:4px;">支援電子機票 PDF、截圖/照片（自動 OCR 讀字）、.txt 文字檔</div>
+      <div style="font-size:0.78rem; color:var(--sub); margin-top:4px;">支援電子機票 PDF（含掃描檔自動 OCR）、截圖/照片（AI OCR 讀字）、.txt 文字檔</div>
       <input type="file" id="importFileInput" accept=".pdf,.txt,.json,.csv,image/*,application/pdf,text/plain" multiple="" style="display:none" onchange="handleImportFile(event)">
     </div>
 
@@ -2606,12 +2607,47 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
   </div>
 </div>
 
-<script id="embeddedTripData" type="application/json">{"savedAt":1797222331500,"categories":["每日行程","航班","住宿","包車/交通"],"items":[{"id":"imp_hotel_1796870523503_jgi5","cat":"住宿","roomType":"Voyage 全景套房連通房 全景套房連通房","checkIn":"February 6, 2027","checkOut":"February 8, 2027","bookingId":"1788831001","bookingRef":"5053013529","client":"Weihua Wang","phone":"+6633268188","rooms":"1","extraBeds":"加床數 : 0","adults":"3","children":"2","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 3  February 6, 2027 - February 8, 2027","title":"Grande Centre Point Voyage Pattaya(全景套房連通房)","detail":"Arrival :\n入住日期 入住日期 : February 6, 2027 Departure :\n退房日期 退房日期 : February 8, 2027\nBooking ConfirmationBooking ID :訂單編號：\n1788831001\nBooking Reference No :預訂參照編號 :5053013529\nClient :住客姓名\nWeihua Wang\nProperty :住宿名稱 :\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\n(Grande Centre Point Voyage Pattaya)\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\nAddress :地址 :\n808,908 M.5 Na Kluea, Bang Lamung , 北 北\n芭達雅 芭達雅 , 芭達雅 芭達雅 , 泰國 泰國 , 20150\nพัทยาเหนือ , พัทยา , ไทย\nProperty Contact Number :\n電話號碼 :+6633268188\nNumber of Rooms:客房數量 : 1\nNumber of Extra Beds :加床數 : 0\nNumber of Adults :成人人數 : 3\nNumber of Children :兒童人數 :2\nRoom Type :房型 :\nVoyage 全景套房連通房 全景套房連通房","location":"808,908 M.5 Na Kluea, Bang Lamung , 北 北","cost":"","status":"已預訂"},{"id":"imp_hotel_1796870747146_nm3p","cat":"住宿","roomType":"Premium King Room with Onsen Pass","checkIn":"February 4, 2027","checkOut":"February 6, 2027","bookingId":"1788834599","bookingRef":"預訂參照編號 :","client":"Weihua Wang","phone":"+6624815888","rooms":"2","extraBeds":"加床數 : 0","adults":"3","children":"0","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","passenger":"","time":"Day 1 Grande Centre Point Lumphini Bangkok","title":"Premium King Room with Onsen Pass","detail":"Booking ID :訂單編號：1788834599\nClient :住客姓名Weihua Wang\nProperty :住宿名稱 :แกรนด์ เซนเตอร์ พอยต์ ลุมพินี (Grande\nCentre Point Lumphini Bangkok)\nแกรนด์ เซนเตอร์ พอยต์ ลุมพินี\nAddress :地址 :\n1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,\n10120\nสาทร , กรุงเทพ , ไทย\nProperty Contact Number :電話號碼 :+6624815888\nNumber of Rooms:客房數量 : 2\nNumber of Extra Beds :加床數 : 0\nNumber of Adults :成人人數 : 3\nNumber of Children :兒童人數 :0\nRoom Type :房型 :\nPremium King Room with Onsen Pass","location":"1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,","cost":"","status":"已預訂"},{"id":"imp_hotel_1796871077585_0w2b","cat":"住宿","roomType":"Premium Connecting Rooms","checkIn":"February 4, 2027","checkOut":"February 6, 2027","bookingId":"1788836045","bookingRef":"預訂參照編號 :","client":"Wei hua Wang","phone":"+6624815888","rooms":"1","extraBeds":"加床數 : 1","adults":"3","children":"2","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","passenger":"","time":"Day 1 Grande Centre Point Lumphini Bangkok","title":"Premium Connecting Rooms","detail":"Arrival :\n入住日期 入住日期 : February 4, 2027 Departure :退房日期 退房日期 : February 6, 2027\nBooking ID :訂單編號：1788836045\nClient :住客姓名Wei hua Wang\nMember ID :會員代號 :277760610\nProperty :住宿名稱 :\nแกรนด์ เซนเตอร์ พอยต์ ลุมพินี (Grande\nCentre Point Lumphini Bangkok)\nแกรนด์ เซนเตอร์ พอยต์ ลุมพินี\nAddress :地址 :\n1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,\n10120\nสาทร , กรุงเทพ , ไทย\nProperty Contact Number :電話號碼 :+6624815888\nNumber of Rooms:客房數量 : 1\nNumber of Extra Beds :加床數 : 1\nNumber of Adults :成人人數 : 3\nNumber of Children :兒童人數 :2\nRoom Type :房型 :Premium Connecting Rooms","location":"1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,","cost":"","status":"已預訂"},{"id":"imp_hotel_1796871766632_qy0w","cat":"住宿","roomType":"Voyage Signature King","checkIn":"2027/02/06","checkOut":"2027/02/08","bookingId":"1788833135","bookingRef":"預訂參照編號 :","client":"Weihua Wang","phone":"+6633268188","rooms":"2","extraBeds":"加床數 : 0Number of Adults :成人人數 : 3","adults":"3","children":"1","passenger":"","time":"2027/02/06 - 2027/02/08","title":"Grande Centre Point Voyage Pattaya","detail":"Arrival :入住日期 入住日期 : February 6, 2027 \nDeparture :退房日期 退房日期 : February 8, 2027\nBooking ID :訂單編號：1788833135\nBooking Reference No :預訂參照編號 :\nClient :住客姓名Weihua Wang\nProperty :住宿名稱 :\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\n(Grande Centre Point Voyage Pattaya)\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\nAddress :地址 :\n808,908 M.5 Na Kluea, Bang Lamung , 北 北\n芭達雅 芭達雅 , 芭達雅 芭達雅 , 泰國 泰國 , 20150\nพัทยาเหนือ , พัทยา , ไทย\nProperty Contact Number :電話號碼 :+6633268188\nNumber of Rooms:客房數量 : 2\nNumber of Extra Beds :加床數 : 0Number of Adults :成人人數 : 3\nNumber of Children :兒童人數 :1\nRoom Type :房型 :Voyage Signature King","location":"808,908 M.5 Na Kluea, Bang Lamung , 北 北","cost":"","status":"已預訂"},{"id":"imp_transit_1796872511377_5br2","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/04/2027","transitTime":"13:05","carSeats":"10","transitPax":"9","transitFlight":"CI0831","origin":"BKK","destination":"Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"02/04/2027 13:05","title":"機場接機","detail":"BKK → Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","location":"Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","cost":"","status":"已預訂"},{"id":"imp_transit_1796872797311_xvn6","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/05/2027","transitTime":"07:30","carSeats":"10","transitPax":"9","transitFlight":"","origin":"（請提供英文飯店名稱、地址）","destination":"*","passenger":"","time":"02/05/2027 07:30","title":"大城動物園一日遊","detail":"","location":"99 Panya Indra Rd, Sam Wa Tawan Tok, Khlong Sam Wa, Bangkok 10510泰國","cost":"","status":"已預訂"},{"id":"imp_transit_1796873060183_s5nt","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/06/2027","transitTime":"07:30","carSeats":"10","transitPax":"9","transitFlight":"","origin":"Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","destination":"Grande Centre Point Voyage Pattaya 808 M.5 Muang Pattaya, Bang Lamung District, Chon Buri 20150泰國","passenger":"","time":"02/06/2027 07:30","title":"前往巴達雅飯店","detail":"","location":"Grande Centre Point Voyage Pattaya 808 M.5 Muang Pattaya, Bang Lamung District, Chon Buri 20150泰國","cost":"","status":"已預訂"},{"id":"imp_transit_1796873196487_rgl9","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/08/2027","transitTime":"08:30","carSeats":"10","transitPax":"9","transitFlight":"Cl831","origin":"","destination":"bkk","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"02/08/2027 08:30","title":"送機","detail":"","location":"999, หมู่ที่ 1, Nong Prue, Bang Phli District, Samut Prakan 10540泰國","cost":"","status":"已預訂"},{"id":"imp_1796875659187_95k1","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007162","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Chihte Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796875659187_sl85","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007162","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Chihte Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796875895707_fdtn","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007163","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Weihua Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796875895707_pfo1","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007163","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Weihua Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796875979875_zs9u","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007165","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Yujie Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796875979875_dj3b","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007165","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Yujie Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876056435_z9l1","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007167","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Xi Miss (CHD)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876056435_77p5","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007167","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Xi Miss (CHD)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876130698_kr9z","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007166","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Fanruei Mstr (CHD)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876130698_h1yh","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007166","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Fanruei Mstr (CHD)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876186642_hhrj","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007164","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Weiwen Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876186642_k9bq","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007164","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Weiwen Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876244794_h086","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSWOY","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305365","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Yanjhu Miss (CHD)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876244794_234r","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSWOY","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305365","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Yanjhu Miss (CHD)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"1796876494602","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSHS7","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305367","flightNo":"CI 831","duration":"10:05","flightFrom":"臺灣桃園機場","depTerminal":"","flightTo":"蘇凡納布國際機場","arrTerminal":"","depTime":"02月04日 10:05","arrTime":"02月04日 13:05","passenger":"CHIEN/CHINGYING MS","time":"02月04日 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"臺灣桃園機場","cost":"","status":""},{"id":"1796876701890","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSHS7","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305367","flightNo":"CI832","duration":"","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"","depTime":"2027/02/08 14:05","arrTime":"","passenger":"CHIEN/CHINGYING MS","time":"2027/02/08 14:05","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"BANGKOK SUVARNABHUMI INTL","cost":"","status":""},{"id":"imp_1796876778098_h6i0","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007160","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Chang Wenhsin Ms (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876778098_vd8w","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007160","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Chang Wenhsin Ms (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"1796876997481","cat":"每日行程","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 2 20270205","title":"大成動物園","detail":"Safari World","location":"99 Panya Indra Rd, Sam Wa Tawan Tok, Khlong Sam Wa, Bangkok 10510泰國","cost":"","status":""},{"id":"1796877134657","cat":"每日行程","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 3 20270206 下午 14:00","title":"Elephant Jungle Sanctuary Pattaya(大象)","detail":"https://www.pattayaelephantsanctuary.org/\nBooking #395831233\n\nAfternoon Elephant Tour\nSaturday, February 6, 2027 at 2:00 PM – 5:00 PM\n6 Adults, 3 Children\n We'll pick you up at 11:40 AM from Other","location":"56/1-56/6, Khao Mai Kaeo, Bang Lamung District, Chon Buri 20150泰國","cost":"","status":""},{"id":"1796960307913","cat":"每日行程","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 1 20270204","title":"【VIP 全程陪同】BKK機場入境尊榮接待服務","detail":"訂單編號 #26KK200954545\n訂購人姓名：Weihua Wang, 台灣\n電子郵件：patrick93224@yahoo.com.tw\n電話號碼：+ 886 937037003\n泰國機場 BKK 入境 meet and greet 快速接待服務\n出發日期2027-02-04 (GMT+8)\n方案⬟【VIP 全程陪同】BKK機場入境尊榮接待服務\n數量成人 9 人\n商家名稱China Travel Service Head Office Thailand Co., Ltd（CTST）\n付款金額NT$14,850","location":"","cost":"","status":""}]}</script>
+<!-- 密碼保護視窗 -->
+<div class="modal-backdrop" id="authModal">
+  <div class="modal">
+    <h3 id="authModalTitle" style="margin-top:0">🔐 設定編輯密碼</h3>
+    <p id="authModalDesc" style="font-size:0.86rem; color:var(--sub); margin-top:0;">設定密碼後，其他人開啟網頁僅能瀏覽，修改任何資料前都必須先輸入此密碼。</p>
+    <div id="authUnlockFields" style="display:none;">
+      <div class="form-group">
+        <label>請輸入編輯密碼</label>
+        <input type="password" id="authInputPass" placeholder="輸入密碼..." onkeydown="if(event.key==='Enter') submitAuthModal()">
+      </div>
+    </div>
+    <div id="authSetupFields" style="display: block;">
+      <div class="form-group">
+        <label id="authNewPassLabel">設定編輯密碼</label>
+        <input type="password" id="authNewPass" placeholder="輸入新密碼（至少 4 碼）">
+      </div>
+      <div class="form-group">
+        <label>再次確認密碼</label>
+        <input type="password" id="authConfirmPass" placeholder="再次輸入密碼" onkeydown="if(event.key==='Enter') submitAuthModal()">
+      </div>
+    </div>
+    <div id="authManageFields" style="display:none; flex-direction:column; gap:10px; margin-bottom:8px;">
+      <button type="button" class="btn btn-primary" onclick="lockEditSession()">🔒 立即鎖定（切換為唯讀）</button>
+      <button type="button" class="btn" style="background:#eff6ff; color:var(--primary); border:1px solid #bfdbfe;" onclick="switchAuthToChange()">🔑 修改編輯密碼</button>
+      <button type="button" class="btn" style="background:#fef2f2; color:var(--danger); border:1px solid #fecaca;" onclick="removeEditPassword()">🗑️ 移除密碼保護</button>
+    </div>
+    <div class="modal-footer" id="authModalFooter" style="display: flex;">
+      <button class="btn btn-cancel" onclick="closeAuthModal()">取消</button>
+      <button class="btn btn-primary" id="authSubmitBtn" onclick="submitAuthModal()">儲存密碼</button>
+    </div>
+  </div>
+</div>
+
+<script id="embeddedTripData" type="application/json">{"savedAt":1797295784285,"categories":["每日行程","航班","住宿","包車/交通"],"items":[{"id":"imp_hotel_1796870523503_jgi5","cat":"住宿","roomType":"Voyage 全景套房連通房 全景套房連通房","checkIn":"February 6, 2027","checkOut":"February 8, 2027","bookingId":"1788831001","bookingRef":"5053013529","client":"Weihua Wang","phone":"+6633268188","rooms":"1","extraBeds":"加床數 : 0","adults":"3","children":"2","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 3  February 6, 2027 - February 8, 2027","title":"Grande Centre Point Voyage Pattaya(全景套房連通房)","detail":"Arrival :\n入住日期 入住日期 : February 6, 2027 Departure :\n退房日期 退房日期 : February 8, 2027\nBooking ConfirmationBooking ID :訂單編號：\n1788831001\nBooking Reference No :預訂參照編號 :5053013529\nClient :住客姓名\nWeihua Wang\nProperty :住宿名稱 :\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\n(Grande Centre Point Voyage Pattaya)\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\nAddress :地址 :\n808,908 M.5 Na Kluea, Bang Lamung , 北 北\n芭達雅 芭達雅 , 芭達雅 芭達雅 , 泰國 泰國 , 20150\nพัทยาเหนือ , พัทยา , ไทย\nProperty Contact Number :\n電話號碼 :+6633268188\nNumber of Rooms:客房數量 : 1\nNumber of Extra Beds :加床數 : 0\nNumber of Adults :成人人數 : 3\nNumber of Children :兒童人數 :2\nRoom Type :房型 :\nVoyage 全景套房連通房 全景套房連通房","location":"808,908 M.5 Na Kluea, Bang Lamung , 北 北","cost":"","status":"已預訂"},{"id":"imp_hotel_1796870747146_nm3p","cat":"住宿","roomType":"Premium King Room with Onsen Pass","checkIn":"February 4, 2027","checkOut":"February 6, 2027","bookingId":"1788834599","bookingRef":"預訂參照編號 :","client":"Weihua Wang","phone":"+6624815888","rooms":"2","extraBeds":"加床數 : 0","adults":"3","children":"0","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","passenger":"","time":"Day 1 Grande Centre Point Lumphini Bangkok","title":"Premium King Room with Onsen Pass","detail":"Booking ID :訂單編號：1788834599\nClient :住客姓名Weihua Wang\nProperty :住宿名稱 :แกรนด์ เซนเตอร์ พอยต์ ลุมพินี (Grande\nCentre Point Lumphini Bangkok)\nแกรนด์ เซนเตอร์ พอยต์ ลุมพินี\nAddress :地址 :\n1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,\n10120\nสาทร , กรุงเทพ , ไทย\nProperty Contact Number :電話號碼 :+6624815888\nNumber of Rooms:客房數量 : 2\nNumber of Extra Beds :加床數 : 0\nNumber of Adults :成人人數 : 3\nNumber of Children :兒童人數 :0\nRoom Type :房型 :\nPremium King Room with Onsen Pass","location":"1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,","cost":"","status":"已預訂"},{"id":"imp_hotel_1796871077585_0w2b","cat":"住宿","roomType":"Premium Connecting Rooms","checkIn":"February 4, 2027","checkOut":"February 6, 2027","bookingId":"1788836045","bookingRef":"預訂參照編號 :","client":"Wei hua Wang","phone":"+6624815888","rooms":"1","extraBeds":"加床數 : 1","adults":"3","children":"2","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","passenger":"","time":"Day 1 Grande Centre Point Lumphini Bangkok","title":"Premium Connecting Rooms","detail":"Arrival :\n入住日期 入住日期 : February 4, 2027 Departure :退房日期 退房日期 : February 6, 2027\nBooking ID :訂單編號：1788836045\nClient :住客姓名Wei hua Wang\nMember ID :會員代號 :277760610\nProperty :住宿名稱 :\nแกรนด์ เซนเตอร์ พอยต์ ลุมพินี (Grande\nCentre Point Lumphini Bangkok)\nแกรนด์ เซนเตอร์ พอยต์ ลุมพินี\nAddress :地址 :\n1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,\n10120\nสาทร , กรุงเทพ , ไทย\nProperty Contact Number :電話號碼 :+6624815888\nNumber of Rooms:客房數量 : 1\nNumber of Extra Beds :加床數 : 1\nNumber of Adults :成人人數 : 3\nNumber of Children :兒童人數 :2\nRoom Type :房型 :Premium Connecting Rooms","location":"1188 Thanon Rama IV, 沙吞 沙吞 , 曼谷 曼谷 , 泰國 泰國 ,","cost":"","status":"已預訂"},{"id":"imp_hotel_1796871766632_qy0w","cat":"住宿","roomType":"Voyage Signature King","checkIn":"2027/02/06","checkOut":"2027/02/08","bookingId":"1788833135","bookingRef":"預訂參照編號 :","client":"Weihua Wang","phone":"+6633268188","rooms":"2","extraBeds":"加床數 : 0Number of Adults :成人人數 : 3","adults":"3","children":"1","passenger":"","time":"2027/02/06 - 2027/02/08","title":"Grande Centre Point Voyage Pattaya","detail":"Arrival :入住日期 入住日期 : February 6, 2027 \nDeparture :退房日期 退房日期 : February 8, 2027\nBooking ID :訂單編號：1788833135\nBooking Reference No :預訂參照編號 :\nClient :住客姓名Weihua Wang\nProperty :住宿名稱 :\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\n(Grande Centre Point Voyage Pattaya)\nโรงแรมแกรนด์ เซนเตอร์ พอยต์ วอยาจ พัทยา\nAddress :地址 :\n808,908 M.5 Na Kluea, Bang Lamung , 北 北\n芭達雅 芭達雅 , 芭達雅 芭達雅 , 泰國 泰國 , 20150\nพัทยาเหนือ , พัทยา , ไทย\nProperty Contact Number :電話號碼 :+6633268188\nNumber of Rooms:客房數量 : 2\nNumber of Extra Beds :加床數 : 0Number of Adults :成人人數 : 3\nNumber of Children :兒童人數 :1\nRoom Type :房型 :Voyage Signature King","location":"808,908 M.5 Na Kluea, Bang Lamung , 北 北","cost":"","status":"已預訂"},{"id":"imp_transit_1796872511377_5br2","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/04/2027","transitTime":"13:05","carSeats":"10","transitPax":"9","transitFlight":"CI0831","origin":"BKK","destination":"Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"02/04/2027 13:05","title":"機場接機","detail":"BKK → Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","location":"Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","cost":"","status":"已預訂"},{"id":"imp_transit_1796872797311_xvn6","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/05/2027","transitTime":"07:30","carSeats":"10","transitPax":"9","transitFlight":"","origin":"（請提供英文飯店名稱、地址）","destination":"*","passenger":"","time":"02/05/2027 07:30","title":"大城動物園一日遊","detail":"","location":"99 Panya Indra Rd, Sam Wa Tawan Tok, Khlong Sam Wa, Bangkok 10510泰國","cost":"","status":"已預訂"},{"id":"imp_transit_1796873060183_s5nt","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/06/2027","transitTime":"07:30","carSeats":"10","transitPax":"9","transitFlight":"","origin":"Grande Centre Point Lumphini 1188 Rama IV Rd, Thung Maha Mek, Sathon, Bangkok 10120泰國","destination":"Grande Centre Point Voyage Pattaya 808 M.5 Muang Pattaya, Bang Lamung District, Chon Buri 20150泰國","passenger":"","time":"02/06/2027 07:30","title":"前往巴達雅飯店","detail":"","location":"Grande Centre Point Voyage Pattaya 808 M.5 Muang Pattaya, Bang Lamung District, Chon Buri 20150泰國","cost":"","status":"已預訂"},{"id":"imp_transit_1796873196487_rgl9","cat":"包車/交通","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"02/08/2027","transitTime":"08:30","carSeats":"10","transitPax":"9","transitFlight":"Cl831","origin":"","destination":"bkk","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"02/08/2027 08:30","title":"送機","detail":"","location":"999, หมู่ที่ 1, Nong Prue, Bang Phli District, Samut Prakan 10540泰國","cost":"","status":"已預訂"},{"id":"imp_1796875659187_95k1","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007162","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Chihte Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796875659187_sl85","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007162","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Chihte Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796875895707_fdtn","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007163","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Weihua Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796875895707_pfo1","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007163","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Weihua Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796875979875_zs9u","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007165","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Yujie Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796875979875_dj3b","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007165","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Yujie Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876056435_z9l1","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007167","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Xi Miss (CHD)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876056435_77p5","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007167","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Xi Miss (CHD)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876130698_kr9z","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007166","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Fanruei Mstr (CHD)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876130698_h1yh","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007166","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Fanruei Mstr (CHD)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876186642_hhrj","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007164","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Weiwen Mr (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876186642_k9bq","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007164","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Weiwen Mr (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"imp_1796876244794_h086","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSWOY","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305365","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Wang Yanjhu Miss (CHD)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876244794_234r","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSWOY","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305365","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Wang Yanjhu Miss (CHD)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"1796876494602","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSHS7","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305367","flightNo":"CI 831","duration":"10:05","flightFrom":"臺灣桃園機場","depTerminal":"","flightTo":"蘇凡納布國際機場","arrTerminal":"","depTime":"02月04日 10:05","arrTime":"02月04日 13:05","passenger":"CHIEN/CHINGYING MS","time":"02月04日 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"臺灣桃園機場","cost":"","status":""},{"id":"1796876701890","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5MSHS7","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427305367","flightNo":"CI832","duration":"","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"","depTime":"2027/02/08 14:05","arrTime":"","passenger":"CHIEN/CHINGYING MS","time":"2027/02/08 14:05","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"BANGKOK SUVARNABHUMI INTL","cost":"","status":""},{"id":"imp_1796876778098_h6i0","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007160","flightNo":"CI831","duration":"04:00","flightFrom":"TAIPEI TAIWAN TAOYUAN INTL","depTerminal":"Terminal 1","flightTo":"BANGKOK SUVARNABHUMI INTL","arrTerminal":"","depTime":"2027/02/04 10:05","arrTime":"2027/02/04 13:05","passenger":"Chang Wenhsin Ms (ADT)","time":"2027/02/04 10:05 - 13:05","title":"CI831 台北桃園 → 曼谷蘇凡納布","detail":"","location":"桃園國際機場第1航廈","cost":"","status":"已預訂"},{"id":"imp_1796876778098_vd8w","cat":"航班","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"5E5JG9","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"297 2427007160","flightNo":"CI832","duration":"03:35","flightFrom":"BANGKOK SUVARNABHUMI INTL","depTerminal":"","flightTo":"TAIPEI TAIWAN TAOYUAN INTL","arrTerminal":"Terminal 1","depTime":"2027/02/08 14:05","arrTime":"2027/02/08 18:40","passenger":"Chang Wenhsin Ms (ADT)","time":"2027/02/08 14:05 - 18:40","title":"CI832 曼谷蘇凡納布 → 台北桃園","detail":"","location":"Suvarnabhumi Airport (BKK)","cost":"","status":"已預訂"},{"id":"1796876997481","cat":"每日行程","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 2 20270205","title":"大成動物園","detail":"Safari World","location":"99 Panya Indra Rd, Sam Wa Tawan Tok, Khlong Sam Wa, Bangkok 10510泰國","cost":"","status":""},{"id":"1796877134657","cat":"每日行程","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 3 20270206 下午 14:00","title":"Elephant Jungle Sanctuary Pattaya(大象)","detail":"https://www.pattayaelephantsanctuary.org/\nBooking #395831233\n\nAfternoon Elephant Tour\nSaturday, February 6, 2027 at 2:00 PM – 5:00 PM\n6 Adults, 3 Children\n We'll pick you up at 11:40 AM from Other","location":"56/1-56/6, Khao Mai Kaeo, Bang Lamung District, Chon Buri 20150泰國","cost":"","status":""},{"id":"1796960307913","cat":"每日行程","roomType":"","checkIn":"","checkOut":"","bookingId":"","bookingRef":"","client":"","phone":"","rooms":"","extraBeds":"","adults":"","children":"","transitDate":"","transitTime":"","carSeats":"","transitPax":"","transitFlight":"","origin":"","destination":"","ticketNo":"","flightNo":"","duration":"","flightFrom":"","depTerminal":"","flightTo":"","arrTerminal":"","depTime":"","arrTime":"","passenger":"","time":"Day 1 20270204","title":"【VIP 全程陪同】BKK機場入境尊榮接待服務","detail":"訂單編號 #26KK200954545\n訂購人姓名：Weihua Wang, 台灣\n電子郵件：patrick93224@yahoo.com.tw\n電話號碼：+ 886 937037003\n泰國機場 BKK 入境 meet and greet 快速接待服務\n出發日期2027-02-04 (GMT+8)\n方案⬟【VIP 全程陪同】BKK機場入境尊榮接待服務\n數量成人 9 人\n商家名稱China Travel Service Head Office Thailand Co., Ltd（CTST）\n付款金額NT$14,850","location":"","cost":"","status":""}],"passHash":"sha256:ddd8dd1cbb5b3a5621a9c137eba640fc9acec864f960e087acafa2dd9c36775a"}</script>
 
 <script>
   const STORAGE_ITEMS_KEY = 'trip_app_data';
   const STORAGE_CATS_KEY = 'trip_app_categories';
   const STORAGE_SAVED_AT_KEY = 'trip_app_last_saved';
+  const STORAGE_PASS_KEY = 'trip_app_pass_hash';
+  const SESSION_UNLOCK_KEY = 'trip_app_unlocked';
 
   const defaultCategories = ['每日行程', '航班', '住宿', '包車/交通'];
   const ticketPassengers = [
@@ -2734,12 +2770,177 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
     cat: normalizeCategoryName(item.cat)
   }));
 
+  let editPasswordHash = useEmbedded && embeddedPayload.passHash
+    ? embeddedPayload.passHash
+    : (localStorage.getItem(STORAGE_PASS_KEY) || '');
+  let isEditUnlocked = sessionStorage.getItem(SESSION_UNLOCK_KEY) === '1';
+  let authMode = 'unlock';
+  let pendingAuthAction = null;
+
   if (useEmbedded) {
     try {
       localStorage.setItem(STORAGE_ITEMS_KEY, JSON.stringify(items));
       localStorage.setItem(STORAGE_CATS_KEY, JSON.stringify(categories));
       localStorage.setItem(STORAGE_SAVED_AT_KEY, String(embeddedPayload.savedAt || Date.now()));
+      if (embeddedPayload.passHash) {
+        localStorage.setItem(STORAGE_PASS_KEY, embeddedPayload.passHash);
+      }
     } catch {}
+  }
+
+  function isEditLocked() {
+    return Boolean(editPasswordHash && !isEditUnlocked);
+  }
+
+  async function hashPassword(plain) {
+    const str = String(plain || '');
+    if (window.crypto && crypto.subtle) {
+      try {
+        const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode('trip_salt_v1:' + str));
+        return 'sha256:' + Array.from(new Uint8Array(buf)).map(b => b.toString(16).padStart(2, '0')).join('');
+      } catch {}
+    }
+    let h = 2166136261;
+    const salted = 'trip_salt_v1:' + str;
+    for (let i = 0; i < salted.length; i++) {
+      h ^= salted.charCodeAt(i);
+      h = Math.imul(h, 16777619);
+    }
+    return 'fnv:' + (h >>> 0).toString(16);
+  }
+
+  function updateLockButtonUi() {
+    const btn = document.getElementById('lockBtn');
+    if (!btn) return;
+    if (isViewingShare) {
+      btn.style.display = 'none';
+      return;
+    }
+    btn.style.display = 'inline-block';
+    if (!editPasswordHash) {
+      btn.innerText = '🔓 設定密碼';
+      btn.classList.remove('active');
+    } else if (isEditLocked()) {
+      btn.innerText = '🔒 已鎖定（點此解鎖）';
+      btn.classList.add('active');
+    } else {
+      btn.innerText = '🔓 已解鎖（管理密碼）';
+      btn.classList.remove('active');
+    }
+  }
+
+  function openAuthModal(mode) {
+    authMode = mode;
+    const titleEl = document.getElementById('authModalTitle');
+    const descEl = document.getElementById('authModalDesc');
+    const unlockEl = document.getElementById('authUnlockFields');
+    const setupEl = document.getElementById('authSetupFields');
+    const manageEl = document.getElementById('authManageFields');
+    const footerEl = document.getElementById('authModalFooter');
+
+    unlockEl.style.display = 'none';
+    setupEl.style.display = 'none';
+    manageEl.style.display = 'none';
+    footerEl.style.display = 'flex';
+    document.getElementById('authInputPass').value = '';
+    document.getElementById('authNewPass').value = '';
+    document.getElementById('authConfirmPass').value = '';
+
+    if (mode === 'unlock') {
+      titleEl.innerText = '🔒 請輸入編輯密碼';
+      descEl.innerText = '目前為唯讀保護狀態，輸入密碼後即可新增、編輯、刪除或匯入資料。';
+      unlockEl.style.display = 'block';
+      document.getElementById('authSubmitBtn').innerText = '解鎖編輯';
+      setTimeout(() => document.getElementById('authInputPass').focus(), 60);
+    } else if (mode === 'setup' || mode === 'change') {
+      titleEl.innerText = mode === 'change' ? '🔑 修改編輯密碼' : '🔐 設定編輯密碼';
+      descEl.innerText = '設定密碼後，其他人開啟網頁僅能瀏覽，修改任何資料前都必須先輸入此密碼。';
+      document.getElementById('authNewPassLabel').innerText = mode === 'change' ? '輸入新密碼' : '設定編輯密碼';
+      setupEl.style.display = 'block';
+      document.getElementById('authSubmitBtn').innerText = '儲存密碼';
+      setTimeout(() => document.getElementById('authNewPass').focus(), 60);
+    } else if (mode === 'manage') {
+      titleEl.innerText = '🔓 密碼保護管理';
+      descEl.innerText = '目前已解鎖編輯權限，您可以立即重新鎖定、修改密碼或移除密碼保護。';
+      manageEl.style.display = 'flex';
+      footerEl.style.display = 'none';
+    }
+    document.getElementById('authModal').classList.add('open');
+  }
+
+  function closeAuthModal() {
+    document.getElementById('authModal').classList.remove('open');
+    pendingAuthAction = null;
+  }
+
+  function handleLockBtnClick() {
+    if (!editPasswordHash) openAuthModal('setup');
+    else if (isEditLocked()) openAuthModal('unlock');
+    else openAuthModal('manage');
+  }
+
+  function switchAuthToChange() {
+    openAuthModal('change');
+  }
+
+  function lockEditSession() {
+    isEditUnlocked = false;
+    sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+    closeAuthModal();
+    render();
+    showToast('🔒 已鎖定編輯，目前為唯讀模式');
+  }
+
+  function removeEditPassword() {
+    if (!confirm('確定要移除編輯密碼保護嗎？移除後任何人皆可直接修改資料。')) return;
+    editPasswordHash = '';
+    isEditUnlocked = false;
+    localStorage.removeItem(STORAGE_PASS_KEY);
+    sessionStorage.removeItem(SESSION_UNLOCK_KEY);
+    closeAuthModal();
+    render();
+    showToast('🔓 已移除編輯密碼保護');
+  }
+
+  async function submitAuthModal() {
+    if (authMode === 'unlock') {
+      const input = document.getElementById('authInputPass').value;
+      if (!input) { alert('請輸入密碼'); return; }
+      const hashed = await hashPassword(input);
+      if (hashed !== editPasswordHash) {
+        alert('密碼錯誤，請再試一次');
+        document.getElementById('authInputPass').select();
+        return;
+      }
+      isEditUnlocked = true;
+      sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+      const nextAction = pendingAuthAction;
+      closeAuthModal();
+      render();
+      showToast('🔓 密碼正確，已解鎖編輯權限！');
+      if (typeof nextAction === 'function') nextAction();
+    } else if (authMode === 'setup' || authMode === 'change') {
+      const p1 = document.getElementById('authNewPass').value;
+      const p2 = document.getElementById('authConfirmPass').value;
+      if (p1.length < 4) { alert('密碼長度至少需 4 碼'); return; }
+      if (p1 !== p2) { alert('兩次輸入的密碼不一致'); return; }
+      editPasswordHash = await hashPassword(p1);
+      isEditUnlocked = true;
+      localStorage.setItem(STORAGE_PASS_KEY, editPasswordHash);
+      sessionStorage.setItem(SESSION_UNLOCK_KEY, '1');
+      closeAuthModal();
+      render();
+      showToast('🔐 已設定編輯密碼！提醒：下載新的 index.html 上傳 GitHub 可同步套用密碼保護');
+    }
+  }
+
+  function requireEditAuth(actionFn) {
+    if (!isEditLocked()) {
+      actionFn();
+      return;
+    }
+    pendingAuthAction = actionFn;
+    openAuthModal('unlock');
   }
 
   // 若瀏覽器仍存有舊版未編輯的範例航班或合併版航班，自動升級為依姓名分類的機票行程
@@ -2974,7 +3175,7 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
 
   function downloadUpdatedHtml() {
     closeSaveModal();
-    const payload = JSON.stringify({ savedAt: Date.now(), categories, items }).replace(/<\//g, '<\\/');
+    const payload = JSON.stringify({ savedAt: Date.now(), categories, items, passHash: editPasswordHash }).replace(/<\//g, '<\\/');
     const embeddedEl = document.getElementById('embeddedTripData');
     const prevText = embeddedEl.textContent;
     embeddedEl.textContent = payload;
@@ -3239,7 +3440,7 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
             ${dateTagHtml}
             ${statusHtml}
           </div>
-          <div class="actions" style="display:${isViewingShare ? 'none' : 'flex'}">
+          <div class="actions" style="display:${(isViewingShare || isEditLocked()) ? 'none' : 'flex'}">
             <button class="btn-icon" onclick="editItem('${escapeHtml(item.id)}')">✏️ 編輯</button>
             <button class="btn-icon btn-del" onclick="deleteItem('${escapeHtml(item.id)}')">🗑️</button>
           </div>
@@ -3279,8 +3480,10 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
 
     document.getElementById('headerCount').innerText = `共 ${filtered.length} 項`;
     document.getElementById('sortBtn').classList.toggle('active', sortByTime);
-    document.querySelector('.fab').style.display = isViewingShare ? 'none' : 'flex';
-    document.querySelector('.tab-add-btn').style.display = isViewingShare ? 'none' : 'inline-flex';
+    const hideEditUi = isViewingShare || isEditLocked();
+    document.querySelector('.fab').style.display = hideEditUi ? 'none' : 'flex';
+    document.querySelector('.tab-add-btn').style.display = hideEditUi ? 'none' : 'inline-flex';
+    updateLockButtonUi();
     updateSaveStatusText();
 
     if (filtered.length === 0) {
@@ -3376,8 +3579,10 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
   }
 
   function openCatModal() {
-    renderCatManager();
-    document.getElementById('catModal').classList.add('open');
+    requireEditAuth(() => {
+      renderCatManager();
+      document.getElementById('catModal').classList.add('open');
+    });
   }
 
   function closeCatModal() {
@@ -3503,7 +3708,8 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
   }
 
   function openModal(item = null) {
-    renderTabs();
+    requireEditAuth(() => {
+      renderTabs();
     document.getElementById('modalTitle').innerText = item ? '編輯項目' : '新增項目';
     document.getElementById('itemId').value = item ? item.id : '';
     const defaultCat = currentCat === 'all' ? categories[0] : currentCat;
@@ -3526,9 +3732,10 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
       CAT_PANEL_CONFIG[selectedCat] ||
       (item && (item.passenger || item.bookingRef || ITEM_FIELD_MAP.some(([elId, key]) => elId !== 'itemTitle' && elId !== 'itemDetail' && item[key])))
     );
-    toggleOptionalFields(hasExtras);
-    onItemCatChange();
-    document.getElementById('modal').classList.add('open');
+      toggleOptionalFields(hasExtras);
+      onItemCatChange();
+      document.getElementById('modal').classList.add('open');
+    });
   }
 
   function closeModal() {
@@ -3592,10 +3799,12 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
   }
 
   function deleteItem(id) {
-    if (confirm('確定要刪除這個項目嗎？')) {
-      items = items.filter(i => i.id !== id);
-      saveToStorage();
-    }
+    requireEditAuth(() => {
+      if (confirm('確定要刪除這個項目嗎？')) {
+        items = items.filter(i => i.id !== id);
+        saveToStorage();
+      }
+    });
   }
 
   function exportData() {
@@ -3644,17 +3853,19 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
   }
 
   function importData() {
-    parsedImportCandidates = [];
-    parsedImportCategories = null;
-    uploadedImportImages = [];
-    document.getElementById('importFileInput').value = '';
-    document.getElementById('importRawText').value = '';
-    document.getElementById('importStatus').innerText = '';
-    document.getElementById('importPreviewList').innerHTML = '';
-    document.getElementById('importModeGroup').style.display = 'none';
-    document.getElementById('confirmImportBtn').disabled = true;
-    renderImportImageGallery();
-    document.getElementById('importModal').classList.add('open');
+    requireEditAuth(() => {
+      parsedImportCandidates = [];
+      parsedImportCategories = null;
+      uploadedImportImages = [];
+      document.getElementById('importFileInput').value = '';
+      document.getElementById('importRawText').value = '';
+      document.getElementById('importStatus').innerText = '';
+      document.getElementById('importPreviewList').innerHTML = '';
+      document.getElementById('importModeGroup').style.display = 'none';
+      document.getElementById('confirmImportBtn').disabled = true;
+      renderImportImageGallery();
+      document.getElementById('importModal').classList.add('open');
+    });
   }
 
   function closeImportModal() {
@@ -3680,10 +3891,11 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
     });
   }
 
-  async function extractTextFromPdfBuffer(arrayBuffer) {
+  async function extractTextFromPdfBuffer(arrayBuffer, fileName = 'PDF') {
     const pdfjsLib = await ensurePdfJsLoaded();
     const pdf = await pdfjsLib.getDocument({ data: arrayBuffer }).promise;
     const pages = [];
+    const statusEl = document.getElementById('importStatus');
     for (let p = 1; p <= pdf.numPages; p++) {
       const page = await pdf.getPage(p);
       const content = await page.getTextContent();
@@ -3700,7 +3912,24 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
         if (y !== null) lastY = y;
       }
       if (buf.length) lines.push(buf.join(' '));
-      pages.push(lines.join('\n'));
+      let pageText = lines.join('\n').trim();
+
+      // 若該頁為純圖片掃描 PDF（無可選取文字），自動轉成高解析度圖片並進行 AI OCR
+      if (!pageText) {
+        if (statusEl) {
+          statusEl.innerText = `⏳ 偵測到掃描版 PDF「${fileName}」第 ${p}/${pdf.numPages} 頁，正在進行 AI OCR 辨識...`;
+        }
+        const viewport = page.getViewport({ scale: 2.0 });
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(viewport.width);
+        canvas.height = Math.round(viewport.height);
+        const ctx = canvas.getContext('2d');
+        await page.render({ canvasContext: ctx, viewport }).promise;
+        const pageDataUrl = canvas.toDataURL('image/png');
+        pageText = await recognizeImageDataUrlWithBestOcr(pageDataUrl, `${fileName} 第 ${p} 頁`, p - 1, pdf.numPages);
+      }
+
+      if (pageText) pages.push(pageText);
     }
     return pages.join('\n\n');
   }
@@ -3750,13 +3979,79 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
     });
   }
 
-  function preprocessImageForOcr(file) {
-    return new Promise(resolve => {
+  let sharedPaddleOcr = null;
+  let paddleOcrLoadFailed = false;
+
+  async function ensurePaddleOcrLoaded() {
+    if (sharedPaddleOcr) return sharedPaddleOcr;
+    if (paddleOcrLoadFailed) throw new Error('PaddleOCR 先前載入失敗');
+    const statusEl = document.getElementById('importStatus');
+    if (statusEl) {
+      statusEl.innerText = '⏳ 正在載入最新 AI OCR 模型 (PaddleOCR PP-OCRv4)...';
+    }
+    try {
+      const mod = await import('https://cdn.jsdelivr.net/npm/@gutenye/ocr-browser/+esm');
+      const Ocr = mod.default || mod;
+      sharedPaddleOcr = await Ocr.create({
+        models: {
+          detectionPath: 'https://cdn.jsdelivr.net/npm/@gutenye/ocr-models@1.4.2/assets/ch_PP-OCRv4_det_infer.onnx',
+          recognitionPath: 'https://cdn.jsdelivr.net/npm/@gutenye/ocr-models@1.4.2/assets/ch_PP-OCRv4_rec_infer.onnx',
+          dictionaryPath: 'https://cdn.jsdelivr.net/npm/@gutenye/ocr-models@1.4.2/assets/ppocr_keys_v1.txt'
+        }
+      });
+      return sharedPaddleOcr;
+    } catch (err) {
+      paddleOcrLoadFailed = true;
+      throw err;
+    }
+  }
+
+  function groupOcrLines(result) {
+    const items = Array.isArray(result) ? result : (result && Array.isArray(result.texts) ? result.texts : []);
+    if (!items.length) return '';
+
+    const normalized = items
+      .filter(item => item && item.text && item.text.trim())
+      .map(item => {
+        const f = item.frame || {};
+        const top = typeof f.top === 'number' ? f.top : 0;
+        const left = typeof f.left === 'number' ? f.left : 0;
+        const height = typeof f.height === 'number' && f.height > 0 ? f.height : 20;
+        return { text: item.text.trim(), top, left, height };
+      })
+      .sort((a, b) => a.top - b.top || a.left - b.left);
+
+    const rows = [];
+    for (const item of normalized) {
+      const lastRow = rows[rows.length - 1];
+      if (lastRow && Math.abs(item.top - lastRow.avgTop) <= Math.max(lastRow.avgHeight, item.height) * 0.6) {
+        lastRow.items.push(item);
+        lastRow.avgTop = lastRow.items.reduce((s, x) => s + x.top, 0) / lastRow.items.length;
+        lastRow.avgHeight = lastRow.items.reduce((s, x) => s + x.height, 0) / lastRow.items.length;
+      } else {
+        rows.push({ avgTop: item.top, avgHeight: item.height, items: [item] });
+      }
+    }
+
+    return rows
+      .map(r => r.items.sort((a, b) => a.left - b.left).map(x => x.text).join(' '))
+      .join('\n');
+  }
+
+  function fileToDataUrl(file) {
+    return new Promise((resolve, reject) => {
       const reader = new FileReader();
-      reader.onerror = () => resolve(file);
-      reader.onload = () => {
+      reader.onerror = () => reject(new Error('圖片讀取失敗'));
+      reader.onload = () => resolve(reader.result);
+      reader.readAsDataURL(file);
+    });
+  }
+
+  function preprocessImageForOcr(source) {
+    return new Promise(resolve => {
+      const renderImg = (src) => {
         const img = new Image();
-        img.onerror = () => resolve(file);
+        img.onerror = () => resolve(source);
         img.onload = () => {
           const minWidth = 1400;
           const scale = img.width < minWidth ? Math.min(2.5, minWidth / img.width) : 1;
@@ -3770,13 +4065,18 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
           ctx.drawImage(img, 0, 0, width, height);
           resolve(canvas);
         };
-        img.src = reader.result;
+        img.src = src;
       };
-      reader.readAsDataURL(file);
+      if (typeof source === 'string') {
+        renderImg(source);
+      } else {
+        fileToDataUrl(source).then(renderImg).catch(() => resolve(source));
+      }
     });
   }
 
   let ocrProgressState = { idx: 0, total: 1, name: '' };
+  let sharedTesseractWorker = null;
 
   async function createSharedOcrWorker() {
     const statusEl = document.getElementById('importStatus');
@@ -3785,31 +4085,54 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
       logger: m => {
         if (m.status === 'recognizing text' && typeof m.progress === 'number') {
           const pct = Math.round(m.progress * 100);
-          statusEl.innerText = `⏳ 正在辨識圖片文字 (${ocrProgressState.idx + 1}/${ocrProgressState.total})「${ocrProgressState.name}」：${pct}%`;
+          statusEl.innerText = `⏳ 正在使用備援 OCR 辨識 (${ocrProgressState.idx + 1}/${ocrProgressState.total})「${ocrProgressState.name}」：${pct}%`;
         }
       }
     });
   }
 
-  async function extractTextFromImageFile(file, idx, total, sharedWorker) {
-    ocrProgressState = { idx, total, name: file.name };
-    const inputForOcr = await preprocessImageForOcr(file);
-    const res = await sharedWorker.recognize(inputForOcr);
+  async function recognizeImageDataUrlWithBestOcr(dataUrl, label, idx = 0, total = 1) {
+    const statusEl = document.getElementById('importStatus');
+    ocrProgressState = { idx, total, name: label };
+
+    // 優先使用最新 AI OCR (PaddleOCR PP-OCRv4 via ONNX Runtime Web)
+    try {
+      const paddle = await ensurePaddleOcrLoaded();
+      if (statusEl) {
+        statusEl.innerText = `⏳ 正在使用 AI OCR (PaddleOCR) 辨識 (${idx + 1}/${total})「${label}」...`;
+      }
+      const res = await paddle.detect(dataUrl);
+      const text = groupOcrLines(res);
+      if (text && text.trim()) return text;
+    } catch (paddleErr) {
+      console.warn('PaddleOCR unavailable, falling back to Tesseract.js v7:', paddleErr);
+    }
+
+    // 自動備援：Tesseract.js v7 (eng+chi_tra)
+    if (!sharedTesseractWorker) {
+      sharedTesseractWorker = await createSharedOcrWorker();
+    }
+    const inputForOcr = await preprocessImageForOcr(dataUrl);
+    const res = await sharedTesseractWorker.recognize(inputForOcr);
     return (res && res.data && res.data.text) ? res.data.text : '';
+  }
+
+  async function extractTextFromImageFile(file, idx, total) {
+    const dataUrl = await fileToDataUrl(file);
+    return await recognizeImageDataUrlWithBestOcr(dataUrl, file.name, idx, total);
   }
 
   function isImageFile(file) {
     return (file.type && file.type.startsWith('image/')) || /\.(png|jpe?g|webp|gif|bmp)$/i.test(file.name);
   }
 
-  async function readSingleImportFile(file, idx, total, getOcrWorker) {
+  async function readSingleImportFile(file, idx, total) {
     if (isImageFile(file)) {
       const dataUrl = await compressImageToDataUrl(file);
       uploadedImportImages.push({ name: file.name, dataUrl });
       renderImportImageGallery();
       try {
-        const worker = await getOcrWorker();
-        return await extractTextFromImageFile(file, idx, total, worker);
+        return await extractTextFromImageFile(file, idx, total);
       } catch (ocrErr) {
         // OCR 失敗時仍保留圖片預覽，讓使用者可選擇直接附圖匯入
         throw new Error(`圖片已載入但 OCR 失敗（${ocrErr.message || '請確認網路'}）`);
@@ -3820,9 +4143,9 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
     const headStr = new TextDecoder().decode(headBuf);
     if (isPdfName || headStr.startsWith('%PDF-')) {
       const buf = await file.arrayBuffer();
-      const text = await extractTextFromPdfBuffer(buf);
+      const text = await extractTextFromPdfBuffer(buf, file.name);
       if (!text.trim()) {
-        throw new Error('純圖片掃描 PDF 無法擷取文字');
+        throw new Error('PDF 無法擷取文字內容');
       }
       return text;
     }
@@ -3835,26 +4158,22 @@ Saturday, February 6, 2027 at 2:00 PM – 5:00 PM
     const statusEl = document.getElementById('importStatus');
     const rawParts = [];
     const failedFiles = [];
-    let sharedOcrWorker = null;
-    const getOcrWorker = async () => {
-      if (!sharedOcrWorker) sharedOcrWorker = await createSharedOcrWorker();
-      return sharedOcrWorker;
-    };
 
     try {
       for (let idx = 0; idx < files.length; idx++) {
         const file = files[idx];
         statusEl.innerText = `⏳ 正在讀取 (${idx + 1}/${files.length})「${file.name}」...`;
         try {
-          const text = await readSingleImportFile(file, idx, files.length, getOcrWorker);
+          const text = await readSingleImportFile(file, idx, files.length);
           if (text && text.trim()) rawParts.push(text.trim());
         } catch (err) {
           failedFiles.push(`${file.name}（${err.message || '讀取失敗'}）`);
         }
       }
     } finally {
-      if (sharedOcrWorker) {
-        try { await sharedOcrWorker.terminate(); } catch {}
+      if (sharedTesseractWorker) {
+        try { await sharedTesseractWorker.terminate(); } catch {}
+        sharedTesseractWorker = null;
       }
     }
 
